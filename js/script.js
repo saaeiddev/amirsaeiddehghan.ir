@@ -222,6 +222,69 @@ if(taskbarCenter && !taskbarCenter.querySelector('a[href="#projects"]')){
   }
 }
 
+
+/* Add the My Video Games desktop folder and its two game shortcuts. */
+if(desktopShortcuts && !desktopShortcuts.querySelector('a[href="#video-games"]')){
+  const projectsFolder=desktopShortcuts.querySelector('a[href="#projects"]');
+  if(projectsFolder){
+    const videoGamesFolder=projectsFolder.cloneNode(true);
+    videoGamesFolder.href='#video-games';
+    videoGamesFolder.title='My Video Games';
+    const folderIcon=videoGamesFolder.querySelector('.icon-3d');
+    if(folderIcon){
+      folderIcon.className='icon-3d win11-icon';
+      folderIcon.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="video-games-folder" x2="0" y2="1"><stop stop-color="#ffe792"/><stop offset="1" stop-color="#ffc33b"/></linearGradient></defs><path d="M5 16a4 4 0 0 1 4-4h16l6 6h24a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Z" fill="url(#video-games-folder)"/></svg>';
+    }
+    const folderLabel=videoGamesFolder.querySelector(':scope > span:last-child');
+    if(folderLabel) folderLabel.textContent='My Video Games';
+    desktopShortcuts.insertBefore(videoGamesFolder,desktopShortcuts.querySelector('a[href="#books"]'));
+  }
+}
+
+if(taskbarCenter && !taskbarCenter.querySelector('a[href="#video-games"]')){
+  const projectsTask=taskbarCenter.querySelector('a[href="#projects"]');
+  if(projectsTask){
+    const videoGamesTask=projectsTask.cloneNode(true);
+    videoGamesTask.href='#video-games';
+    videoGamesTask.setAttribute('aria-label','My Video Games');
+    videoGamesTask.title='My Video Games';
+    const taskGlyph=videoGamesTask.querySelector('.task-glyph');
+    if(taskGlyph){
+      taskGlyph.className='task-glyph cyan-glyph';
+      taskGlyph.textContent='🎮';
+    }
+    taskbarCenter.insertBefore(videoGamesTask,taskbarCenter.querySelector('a[href="#books"]'));
+  }
+}
+
+if(!document.querySelector('#video-games')){
+  const videoGamesSection=document.createElement('section');
+  videoGamesSection.id='video-games';
+  videoGamesSection.className='app-section';
+  videoGamesSection.innerHTML=[
+    '<div class="desktop-window content-window">',
+    '  <div class="window-titlebar">',
+    '    <div class="window-app-title"><span class="mini-app-icon amber win11-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><path d="M5 16a4 4 0 0 1 4-4h16l6 6h24a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Z" fill="#ffc33b"/></svg></span><span>My Video Games</span></div>',
+    '    <div class="window-controls" aria-hidden="true"><span>—</span><span>□</span><span>×</span></div>',
+    '  </div>',
+    '  <div class="window-body">',
+    '    <div class="eyebrow">Games Library</div>',
+    '    <h2 class="section-title">My Video Games</h2>',
+    '    <div class="grid expertise-grid">',
+    '      <a class="feature-card" href="https://saaeiddev.github.io/Vessel-Echoes-of-the-wild-2/" target="_blank" rel="noopener noreferrer"><span class="feature-icon">🎮</span><h3>VESSEL: ECHOES OF THE WILD</h3><p>Open Game ↗</p></a>',
+    '      <a class="feature-card" href="https://saaeiddev.github.io/The-Last-Chime/" target="_blank" rel="noopener noreferrer"><span class="feature-icon">🔔</span><h3>The Last Chime</h3><p>Open Game ↗</p></a>',
+    '    </div>',
+    '  </div>',
+    '</div>'
+  ].join('');
+  const projectsSection=document.querySelector('#projects');
+  const desktopShell=document.querySelector('.desktop-shell');
+  if(projectsSection) projectsSection.insertAdjacentElement('afterend',videoGamesSection);
+  else if(desktopShell) desktopShell.appendChild(videoGamesSection);
+}
+
+/* End My Video Games folder addition. */
+
 // Open each existing site section as a Windows-style window without changing its content or design.
 const appSections=Array.from(document.querySelectorAll('.app-section'));
 
